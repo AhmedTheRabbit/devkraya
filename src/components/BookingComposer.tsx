@@ -15,7 +15,6 @@ import {
 type Availability = Record<string, { free: number; booked: number }>;
 
 type Confirmation = {
-  reference: string;
   totalAmount: number;
   guestName?: string;
   suiteName: string;
@@ -78,8 +77,6 @@ export default function BookingComposer({
   const [availability, setAvailability] = useState<Availability>({});
   const [availabilityLoading, setAvailabilityLoading] = useState(false);
   const [availabilityError, setAvailabilityError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
   const nights = nightsBetween(checkIn, checkOut);
@@ -161,39 +158,18 @@ export default function BookingComposer({
     setCheckOut(addDaysIso(checkIn, count));
   }
 
-  async function submit() {
-    if (!suite) return;
-    setSubmitting(true);
-    setSubmitError(null);
-    try {
-      const response = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          suiteSlug,
-          guestName,
-          guestEmail,
-          guestPhone: [guestPhoneDialCode, guestPhone].filter(Boolean).join(" "),
-          guestCountry,
-          notes,
-          checkIn,
-          checkOut,
-          travelers,
-          extraSlugs: selectedExtras,
-        }),
-      });
-      const data = (await response.json()) as Confirmation & { error?: string };
-      if (!response.ok) {
-        setSubmitError(data.error ?? "L'escale n'a pas pu être enregistrée.");
-        return;
-      }
-      setConfirmation(data);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch {
-      setSubmitError("Connexion perdue. Réessayez.");
-    } finally {
-      setSubmitting(false);
-    }
+  function submit() {
+    if (!suite || !breakdown) return;
+    setConfirmation({
+      totalAmount: breakdown.total,
+      guestName,
+      suiteName: suite.name,
+      checkIn,
+      checkOut,
+      nights,
+      travelers,
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const canContinue =
@@ -210,18 +186,13 @@ export default function BookingComposer({
       <div className="mx-auto max-w-3xl px-6 py-24 lg:py-32">
         <div className="overflow-hidden rounded-3xl border border-shell bg-white/80">
           <div className="relative bg-abyss p-10 text-foam">
-            <p className="eyebrow text-mist/60">Demande enregistrée</p>
+            <p className="eyebrow text-mist/60">Simulation réussie</p>
             <p className="mt-4 font-display text-4xl">Merci, {confirmation.guestName?.split(" ")[0] ?? "voyageur"}.</p>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-foam/70">
-              Votre escale est notée dans le carnet de commandes. L&apos;équipe la confirme
-              manuellement avant tout règlement.
+              Ceci est une démonstration : aucune réservation n&apos;a été enregistrée ni transmise.
             </p>
           </div>
           <div className="grid gap-6 p-8 sm:grid-cols-2">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Référence</p>
-              <p className="mt-1 font-display text-3xl text-abyss">{confirmation.reference}</p>
-            </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Suite</p>
               <p className="mt-1 font-display text-3xl text-abyss">{confirmation.suiteName}</p>
@@ -241,8 +212,8 @@ export default function BookingComposer({
             </div>
           </div>
           <div className="flex flex-wrap gap-3 border-t border-shell/70 p-8">
-            <Link href={`/reservation/${confirmation.reference}`} className="btn btn-primary">
-              Voir ma demande
+            <Link href="/reserver" className="btn btn-primary">
+              Faire une autre simulation
             </Link>
             <Link href="/" className="btn border border-abyss/15 text-abyss/70 hover:border-abyss/40">
               Retour au site
@@ -627,20 +598,14 @@ export default function BookingComposer({
             ) : (
               <button
                 type="button"
-                onClick={() => void submit()}
-                disabled={!canContinue || submitting}
+                onClick={submit}
+                disabled={!canContinue}
                 className="btn btn-gold disabled:opacity-40"
               >
-                {submitting ? "Enregistrement…" : "Envoyer ma demande"}
+                Voir la confirmation
               </button>
             )}
           </div>
-
-          {submitError && (
-            <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              {submitError}
-            </p>
-          )}
         </div>
 
         {/* — Récapitulatif — */}
