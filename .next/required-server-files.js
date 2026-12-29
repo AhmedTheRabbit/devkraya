@@ -110,7 +110,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Users\\b\\Desktop\\Lap",
+    "outputFileTracingRoot": "C:\\Users\\LENOVO\\Desktop\\Lap",
     "allowedDevOrigins": [
       "127.0.0.1",
       "localhost"
@@ -344,14 +344,14 @@ self.__SERVER_FILES_MANIFEST={
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "agentRules": false,
-    "repoRoot": "C:\\Users\\b\\Desktop\\Lap",
+    "repoRoot": "C:\\Users\\LENOVO\\Desktop\\Lap",
     "turbopack": {
-      "root": "C:\\Users\\b\\Desktop\\Lap"
+      "root": "C:\\Users\\LENOVO\\Desktop\\Lap"
     },
     "distDirRoot": ".next",
     "supportsImmutableAssets": false
   },
-  "appDir": "C:\\Users\\b\\Desktop\\Lap",
+  "appDir": "C:\\Users\\LENOVO\\Desktop\\Lap",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",

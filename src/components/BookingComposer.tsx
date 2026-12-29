@@ -25,6 +25,24 @@ type Confirmation = {
   travelers: number;
 };
 
+const phoneCountryOptions = [
+  { code: "", flag: "🌐", label: "Indicatif international" },
+  { code: "+216", flag: "🇹🇳", label: "Tunisie" },
+  { code: "+33", flag: "🇫🇷", label: "France" },
+  { code: "+213", flag: "🇩🇿", label: "Algérie" },
+  { code: "+212", flag: "🇲🇦", label: "Maroc" },
+  { code: "+218", flag: "🇱🇾", label: "Libye" },
+  { code: "+44", flag: "🇬🇧", label: "Royaume-Uni" },
+  { code: "+1", flag: "🇺🇸", label: "États-Unis / Canada" },
+  { code: "+49", flag: "🇩🇪", label: "Allemagne" },
+  { code: "+39", flag: "🇮🇹", label: "Italie" },
+  { code: "+34", flag: "🇪🇸", label: "Espagne" },
+  { code: "+32", flag: "🇧🇪", label: "Belgique" },
+  { code: "+41", flag: "🇨🇭", label: "Suisse" },
+  { code: "+971", flag: "🇦🇪", label: "Émirats arabes unis" },
+  { code: "+966", flag: "🇸🇦", label: "Arabie saoudite" },
+];
+
 const stepLabels = ["L'escale", "La loge", "Les options", "Vos coordonnées"];
 
 export default function BookingComposer({
@@ -53,6 +71,7 @@ export default function BookingComposer({
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
+  const [guestPhoneDialCode, setGuestPhoneDialCode] = useState("");
   const [guestCountry, setGuestCountry] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -154,7 +173,7 @@ export default function BookingComposer({
           suiteSlug,
           guestName,
           guestEmail,
-          guestPhone,
+          guestPhone: [guestPhoneDialCode, guestPhone].filter(Boolean).join(" "),
           guestCountry,
           notes,
           checkIn,
@@ -507,7 +526,7 @@ export default function BookingComposer({
                     <input
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
-                      placeholder="Leïla Ben Ammar"
+                      placeholder=""
                       className="field mt-2"
                       autoComplete="name"
                     />
@@ -529,13 +548,29 @@ export default function BookingComposer({
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
                       Téléphone
                     </span>
-                    <input
-                      value={guestPhone}
-                      onChange={(e) => setGuestPhone(e.target.value)}
-                      placeholder="+216 …"
-                      className="field mt-2"
-                      autoComplete="tel"
-                    />
+                    <div className="mt-2 flex gap-2">
+                      <select
+                        value={guestPhoneDialCode}
+                        onChange={(e) => setGuestPhoneDialCode(e.target.value)}
+                        className="field w-28 shrink-0"
+                        aria-label="Indicatif international"
+                      >
+                        {phoneCountryOptions.map((option) => (
+                          <option key={option.code || "international"} value={option.code}>
+                            {option.flag} {option.code || "🌐"}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        value={guestPhone}
+                        onChange={(e) => setGuestPhone(e.target.value)}
+                        placeholder=""
+                        className="field min-w-0 flex-1"
+                        autoComplete="tel-national"
+                        inputMode="tel"
+                        type="tel"
+                      />
+                    </div>
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">

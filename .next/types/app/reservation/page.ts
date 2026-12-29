@@ -1,4 +1,4 @@
-// File: C:\Users\b\Desktop\Lap\src\app\reservation\page.tsx
+// File: C:\Users\LENOVO\Desktop\Lap\src\app\reservation\page.tsx
 import * as entry from '../../../../src/app/reservation/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

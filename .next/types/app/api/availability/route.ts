@@ -1,4 +1,4 @@
-// File: C:\Users\b\Desktop\Lap\src\app\api\availability\route.ts
+// File: C:\Users\LENOVO\Desktop\Lap\src\app\api\availability\route.ts
 import * as entry from '../../../../../src/app/api/availability/route.js'
 import type { NextRequest } from 'next/server.js'
 

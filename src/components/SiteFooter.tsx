@@ -48,17 +48,15 @@ export default function SiteFooter() {
           <div>
             <p className="eyebrow text-mist/60">Contact</p>
             <ul className="mt-5 space-y-3 text-sm">
-              <li>Jetée de Djerba</li>
-              <li>Navette maritime</li>
               <li>
                 <a
                   className="transition-colors hover:text-foam"
-                  href="mailto:bonjour@nautilus-carthage.example"
+                  href="mailto:AhmedAkrimi072@gmail.com"
                 >
-                  bonjour@nautilus-carthage.example
+                  AhmedAkrimi072@gmail.com
                 </a>
               </li>
-              <li>+216 00 000 000</li>
+              <li>+216 54 953 636</li>
             </ul>
           </div>
         </div>
