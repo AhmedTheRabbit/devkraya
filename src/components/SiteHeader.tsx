@@ -14,7 +14,14 @@ const links = [
 ];
 
 function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
-  const { currency, exchangeRate, rateUpdatedAt, rateError, setCurrency } = useCurrency();
+  const {
+    currency,
+    exchangeRate,
+    usdExchangeRate,
+    rateUpdatedAt,
+    rateError,
+    setCurrency,
+  } = useCurrency();
   const groupClass = dark
     ? "border-foam/20 bg-abyss/40"
     : "border-abyss/15 bg-sand/70";
@@ -26,8 +33,8 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
     exchangeRate && rateUpdatedAt
       ? `1 EUR = ${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 4 }).format(exchangeRate)} TND · taux indicatif mis à jour le ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short" }).format(new Date(rateUpdatedAt))}`
       : rateError
-        ? "Taux indisponible : seul l'euro est disponible."
-        : "Chargement du taux EUR/TND.";
+        ? "Taux indisponibles : seul l'euro est disponible."
+        : "Chargement des taux de change.";
 
   return (
     <div>
@@ -36,13 +43,22 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
         aria-label="Devise d’affichage"
         className={`flex items-center rounded-full border p-1 ${groupClass}`}
       >
-        {(["EUR", "TND"] as const).map((option) => (
+        {(["EUR", "TND", "USD"] as const).map((option) => (
           <button
             key={option}
             type="button"
             aria-pressed={currency === option}
-            disabled={option === "TND" && exchangeRate === null}
-            title={option === "TND" ? rateDescription : "Afficher les prix en euros"}
+            disabled={
+              (option === "TND" && exchangeRate === null) ||
+              (option === "USD" && usdExchangeRate === null)
+            }
+            title={
+              option === "EUR"
+                ? "Afficher les prix en euros"
+                : option === "TND"
+                  ? rateDescription
+                  : "Afficher les prix en dollars américains"
+            }
             onClick={() => setCurrency(option)}
             className={`rounded-full px-2.5 py-1.5 text-[10px] font-medium tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               currency === option ? activeClass : inactiveClass

@@ -25,6 +25,7 @@ export async function GET() {
         ? (payload.rates as Record<string, unknown>)
         : null;
     const rate = rates?.TND;
+    const usdRate = rates?.USD;
     const updatedAt = payload.time_last_update_utc;
     if (
       payload.result !== "success" ||
@@ -32,6 +33,9 @@ export async function GET() {
       typeof rate !== "number" ||
       !Number.isFinite(rate) ||
       rate <= 0 ||
+      typeof usdRate !== "number" ||
+      !Number.isFinite(usdRate) ||
+      usdRate <= 0 ||
       typeof updatedAt !== "string" ||
       !Number.isFinite(Date.parse(updatedAt))
     ) {
@@ -39,7 +43,7 @@ export async function GET() {
     }
 
     return NextResponse.json(
-      { rate, updatedAt },
+      { rate, usdRate, updatedAt },
       {
         headers: {
           "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",

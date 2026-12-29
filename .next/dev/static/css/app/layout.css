@@ -3053,6 +3053,11 @@
     }
   }
 }
+a[href*="netlify.com"],
+.netlify-badge,
+#netlify-badge {
+  display: none !important;
+}
 @keyframes drift {
   0%,
   100% {

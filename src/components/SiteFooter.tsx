@@ -65,8 +65,8 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-4 text-xs text-foam/45 md:flex-row md:items-center md:justify-between">
           <p>
-            Site de démonstration · tarifs fictifs · conversion TND indicative au taux de change
-            externe · aucune donnée de réservation n&apos;est transmise à un tiers.
+            Site de démonstration · tarifs fictifs · conversion TND/USD indicative au taux de
+            change externe · aucune donnée de réservation n&apos;est transmise à un tiers.
           </p>
           <p>Certifications GSTC et ISO 14001 visées, non obtenues à ce jour.</p>
         </div>

@@ -712,7 +712,7 @@ export default function BookingComposer({
                     {formatAmount(breakdown?.total ?? 0)}
                   </span>
                 </div>
-                {currency === "TND" && exchangeRate && (
+                {currency !== "EUR" && exchangeRate && (
                   <p className="mt-3 text-[11px] leading-relaxed text-foam/45">
                     Montant indicatif converti depuis l&apos;euro au taux du{" "}
                     {rateUpdatedAt

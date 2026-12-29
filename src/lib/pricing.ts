@@ -1,5 +1,5 @@
 export type Billing = "par_voyageur" | "par_sejour" | "par_nuit";
-export type Currency = "EUR" | "TND";
+export type Currency = "EUR" | "TND" | "USD";
 
 export type ExtraLike = {
   slug: string;
@@ -85,17 +85,23 @@ export function formatEuro(amount: number): string {
 export function formatCurrency(
   amount: number,
   currency: Currency,
-  eurToTndRate: number,
+  eurExchangeRate: number,
 ): string {
-  if (currency === "TND" && (!Number.isFinite(eurToTndRate) || eurToTndRate <= 0)) {
-    throw new RangeError("A valid EUR-to-TND exchange rate is required.");
+  if (
+    currency !== "EUR" &&
+    (!Number.isFinite(eurExchangeRate) || eurExchangeRate <= 0)
+  ) {
+    throw new RangeError("A valid EUR exchange rate is required.");
   }
 
-  return new Intl.NumberFormat(currency === "EUR" ? "fr-FR" : "fr-TN", {
+  return new Intl.NumberFormat(
+    currency === "EUR" ? "fr-FR" : currency === "TND" ? "fr-TN" : "fr-FR",
+    {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
-  }).format(currency === "TND" ? amount * eurToTndRate : amount);
+    },
+  ).format(currency === "EUR" ? amount : amount * eurExchangeRate);
 }
 
 export function formatDateFr(iso: string): string {

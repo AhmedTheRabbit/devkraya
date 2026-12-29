@@ -7,6 +7,7 @@ import { formatCurrency, type Currency } from "@/lib/pricing";
 type CurrencyContextValue = {
   currency: Currency;
   exchangeRate: number | null;
+  usdExchangeRate: number | null;
   rateUpdatedAt: string | null;
   rateError: string | null;
   setCurrency: (currency: Currency) => void;
@@ -18,6 +19,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<Currency>("EUR");
   const [exchangeRate, setExchangeRate] = useState<number | null>(null);
+  const [usdExchangeRate, setUsdExchangeRate] = useState<number | null>(null);
   const [rateUpdatedAt, setRateUpdatedAt] = useState<string | null>(null);
   const [rateError, setRateError] = useState<string | null>(null);
 
@@ -29,21 +31,24 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         const response = await fetch("/api/exchange-rate", { cache: "no-store" });
         const payload = (await response.json()) as {
           rate?: number;
+          usdRate?: number;
           updatedAt?: string;
           error?: string;
         };
-        if (!response.ok || !payload.rate || !payload.updatedAt) {
-          throw new Error(payload.error ?? "Le taux EUR/TND est indisponible.");
+        if (!response.ok || !payload.rate || !payload.usdRate || !payload.updatedAt) {
+          throw new Error(payload.error ?? "Les taux de change sont indisponibles.");
         }
         if (!active) return;
 
         setExchangeRate(payload.rate);
+        setUsdExchangeRate(payload.usdRate);
         setRateUpdatedAt(payload.updatedAt);
         setRateError(null);
 
         try {
-          if (window.localStorage.getItem("nautilus-currency") === "TND") {
-            setCurrencyState("TND");
+          const savedCurrency = window.localStorage.getItem("nautilus-currency");
+          if (savedCurrency === "TND" || savedCurrency === "USD") {
+            setCurrencyState(savedCurrency);
           }
         } catch (error) {
           console.error("Unable to read the saved currency preference", error);
@@ -51,7 +56,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       } catch (error) {
         if (!active) return;
         const message =
-          error instanceof Error ? error.message : "Le taux EUR/TND est indisponible.";
+          error instanceof Error ? error.message : "Les taux de change sont indisponibles.";
         setRateError(message);
         console.error("Unable to load the EUR/TND exchange rate", error);
       }
@@ -70,7 +75,12 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   const setCurrency = useCallback(
     (nextCurrency: Currency) => {
-      if (nextCurrency === "TND" && exchangeRate === null) return;
+      if (
+        (nextCurrency === "TND" && exchangeRate === null) ||
+        (nextCurrency === "USD" && usdExchangeRate === null)
+      ) {
+        return;
+      }
       setCurrencyState(nextCurrency);
       try {
         window.localStorage.setItem("nautilus-currency", nextCurrency);
@@ -78,18 +88,34 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         console.error("Unable to save the currency preference", error);
       }
     },
-    [exchangeRate],
+    [exchangeRate, usdExchangeRate],
   );
 
   const formatAmount = useCallback(
     (amount: number) =>
-      formatCurrency(amount, currency, currency === "EUR" ? 1 : (exchangeRate ?? Number.NaN)),
-    [currency, exchangeRate],
+      formatCurrency(
+        amount,
+        currency,
+        currency === "TND"
+          ? (exchangeRate ?? Number.NaN)
+          : currency === "USD"
+            ? (usdExchangeRate ?? Number.NaN)
+            : 1,
+      ),
+    [currency, exchangeRate, usdExchangeRate],
   );
 
   const value = useMemo(
-    () => ({ currency, exchangeRate, rateUpdatedAt, rateError, setCurrency, formatAmount }),
-    [currency, exchangeRate, rateUpdatedAt, rateError, setCurrency, formatAmount],
+    () => ({
+      currency,
+      exchangeRate,
+      usdExchangeRate,
+      rateUpdatedAt,
+      rateError,
+      setCurrency,
+      formatAmount,
+    }),
+    [currency, exchangeRate, usdExchangeRate, rateUpdatedAt, rateError, setCurrency, formatAmount],
   );
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
