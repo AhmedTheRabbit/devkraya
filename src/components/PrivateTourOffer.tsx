@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const tours = [
   {
@@ -65,6 +66,7 @@ const tours = [
 
 export default function PrivateTourOffer() {
   const { formatAmount } = useCurrency();
+  const { t } = useLanguage();
 
   return (
     <section
@@ -83,16 +85,15 @@ export default function PrivateTourOffer() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="max-w-3xl">
-          <p className="eyebrow text-mist/60">Deux façons de découvrir la Tunisie</p>
+          <p className="eyebrow text-mist/60">{t("Deux façons de découvrir la Tunisie")}</p>
           <h2
             id="private-tour-title"
             className="mt-4 font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05] text-foam"
           >
-            La Tunisie, <span className="text-gold">en privé.</span>
+            {t("La Tunisie,")} <span className="text-gold">{t("en privé.")}</span>
           </h2>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-mist/70 sm:text-base sm:leading-8">
-            Explorez les grands sites du pays ou vivez Djerba à votre rythme, avec un
-            itinéraire privé pensé autour de vos envies.
+            {t("Explorez les grands sites du pays ou vivez Djerba à votre rythme, avec un itinéraire privé pensé autour de vos envies.")}
           </p>
         </div>
 
@@ -116,7 +117,7 @@ export default function PrivateTourOffer() {
                   >
                     <Image
                       src={image.src}
-                      alt={image.alt}
+                      alt={t(image.alt)}
                       fill
                       sizes={
                         index === 0
@@ -133,17 +134,17 @@ export default function PrivateTourOffer() {
 
               <div className="flex h-full flex-col p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="eyebrow text-lagoon">{tour.eyebrow}</span>
+                  <span className="eyebrow text-lagoon">{t(tour.eyebrow)}</span>
                   {tour.slug === "tour-prive-djerba" && (
                     <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[9px] uppercase tracking-[0.16em] text-abyss">
-                      100 % Djerba
+                      {t("100 % Djerba")}
                     </span>
                   )}
                 </div>
                 <h3 className="mt-3 font-display text-3xl leading-tight text-abyss sm:text-4xl">
-                  {tour.title}
+                  {t(tour.title)}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-abyss/65">{tour.description}</p>
+                <p className="mt-3 text-sm leading-6 text-abyss/65">{t(tour.description)}</p>
 
                 <ol className="mt-6 grid gap-3 sm:grid-cols-3">
                   {tour.stops.map((stop, index) => (
@@ -156,7 +157,7 @@ export default function PrivateTourOffer() {
                       >
                         {index + 1}
                       </span>
-                      {stop}
+                      {t(stop)}
                     </li>
                   ))}
                 </ol>
@@ -165,7 +166,7 @@ export default function PrivateTourOffer() {
                   <div className="flex flex-wrap items-end justify-between gap-4 border-t border-shell/70 pt-5">
                     <div>
                       <p className="text-[9px] uppercase tracking-[0.18em] text-abyss/45">
-                        {tour.duration} · tarif indicatif / voyageur
+                        {t(tour.duration)} · {t("tarif indicatif / voyageur")}
                       </p>
                       <p className="mt-1 font-display text-3xl text-abyss">
                         {formatAmount(tour.price)}
@@ -175,13 +176,11 @@ export default function PrivateTourOffer() {
                       href={`/reserver?extra=${tour.slug}`}
                       className="btn btn-primary !px-5"
                     >
-                      Réserver l&apos;excursion
+                      {t("Réserver l'excursion")}
                     </Link>
                   </div>
                   <p className="mt-4 text-xs leading-relaxed text-abyss/50">
-                    Ajoutez l&apos;excursion à votre demande d&apos;escale. L&apos;itinéraire, le tarif
-                    final et les disponibilités seront confirmés par l&apos;équipe. Aucun paiement
-                    n&apos;est demandé en ligne.
+                    {t("Ajoutez l'excursion à votre demande d'escale. L'itinéraire, le tarif final et les disponibilités seront confirmés par l'équipe. Aucun paiement n'est demandé en ligne.")}
                   </p>
                 </div>
               </div>

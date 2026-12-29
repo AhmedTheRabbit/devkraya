@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import CurrencyAmount from "@/components/CurrencyAmount";
-import { billingLabel, formatDateFr, statusMeta } from "@/lib/pricing";
+import LocalizedDate from "@/components/LocalizedDate";
+import LocalizedText from "@/components/LocalizedText";
+import { billingLabel, statusMeta } from "@/lib/pricing";
 import { getReservationByReference } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -32,10 +34,10 @@ export default async function ReservationDetailPage({
       <SiteHeader variant="solid" />
       <main className="min-h-screen bg-sand/50 backdrop-blur-sm">
         <div className="mx-auto max-w-3xl px-6 pb-24 pt-32">
-          <p className="eyebrow text-lagoon">Dossier {reservation.reference}</p>
+          <p className="eyebrow text-lagoon"><LocalizedText text="Dossier" /> {reservation.reference}</p>
           <h1 className="mt-4 font-display text-4xl text-abyss">
-            {reservation.suiteName} · {reservation.nights} nuit
-            {reservation.nights > 1 ? "s" : ""}
+            {reservation.suiteName} · {reservation.nights}{" "}
+            <LocalizedText text={reservation.nights === 1 ? "nuit" : "nuits"} />
           </h1>
 
           <div className="mt-8 overflow-hidden rounded-3xl border border-shell bg-white/80">
@@ -44,16 +46,17 @@ export default async function ReservationDetailPage({
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.16em] ${status.className}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
-                {status.label}
+                <LocalizedText text={status.label} />
               </span>
               <span className="text-xs uppercase tracking-[0.2em] text-abyss/45">
-                Enregistrée le {formatDateFr(reservation.createdAt.toISOString())}
+                <LocalizedText text="Enregistrée le" />{" "}
+                <LocalizedDate value={reservation.createdAt.toISOString()} />
               </span>
             </div>
 
             <dl className="grid gap-6 p-8 sm:grid-cols-2">
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Voyageur</dt>
+                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45"><LocalizedText text="Voyageur" /></dt>
                 <dd className="mt-1 text-abyss">{reservation.guestName}</dd>
                 <dd className="mt-1 text-sm text-abyss/60">{reservation.guestEmail}</dd>
                 {reservation.guestPhone && (
@@ -61,23 +64,24 @@ export default async function ReservationDetailPage({
                 )}
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Escale</dt>
-                <dd className="mt-1 text-abyss">{formatDateFr(reservation.checkIn)}</dd>
+                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45"><LocalizedText text="Escale" /></dt>
+                <dd className="mt-1 text-abyss"><LocalizedDate value={reservation.checkIn} /></dd>
                 <dd className="text-abyss/60">
-                  jusqu&apos;au {formatDateFr(reservation.checkOut)}
+                  <LocalizedText text="jusqu'au" /> <LocalizedDate value={reservation.checkOut} />
                 </dd>
                 <dd className="mt-1 text-sm text-abyss/60">
-                  {reservation.travelers} voyageur{reservation.travelers > 1 ? "s" : ""}
+                  {reservation.travelers}{" "}
+                  <LocalizedText text={reservation.travelers === 1 ? "voyageur" : "voyageurs"} />
                 </dd>
               </div>
             </dl>
 
             <div className="border-t border-shell/70 px-8 py-6">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Détail</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45"><LocalizedText text="Détail" /></p>
               <ul className="mt-4 space-y-3 text-sm">
                 <li className="flex items-baseline justify-between gap-4">
                   <span className="text-abyss/70">
-                    {reservation.suiteName} × {reservation.nights} nuits
+                    {reservation.suiteName} × {reservation.nights} <LocalizedText text="nuits" />
                   </span>
                   <CurrencyAmount className="text-abyss" amount={reservation.roomTotal} />
                 </li>
@@ -89,21 +93,21 @@ export default async function ReservationDetailPage({
                     <span>
                       {extra.name}{" "}
                       <span className="text-xs text-abyss/40">
-                        {billingLabel(extra.billing)}
+                        <LocalizedText text={billingLabel(extra.billing)} />
                       </span>
                     </span>
                   </li>
                 ))}
                 {selectedExtras.length > 0 && (
                   <li className="flex items-baseline justify-between gap-4">
-                    <span className="text-abyss/70">Sous-total options</span>
+                    <span className="text-abyss/70"><LocalizedText text="Sous-total options" /></span>
                     <CurrencyAmount className="text-abyss" amount={extrasTotal} />
                   </li>
                 )}
               </ul>
               <div className="mt-6 flex items-end justify-between gap-4 rounded-2xl bg-abyss px-6 py-5 text-foam">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-mist/60">
-                  Total estimé
+                  <LocalizedText text="Total estimé" />
                 </span>
                 <CurrencyAmount
                   className="font-display text-4xl"
@@ -114,7 +118,7 @@ export default async function ReservationDetailPage({
 
             {reservation.notes && (
               <div className="border-t border-shell/70 px-8 py-6">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Votre note</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45"><LocalizedText text="Votre note" /></p>
                 <p className="mt-2 text-sm leading-relaxed text-abyss/70">{reservation.notes}</p>
               </div>
             )}
@@ -122,13 +126,13 @@ export default async function ReservationDetailPage({
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/reserver" className="btn btn-primary">
-              Composer une autre escale
+              <LocalizedText text="Composer une autre escale" />
             </Link>
             <Link
               href="/"
               className="btn border border-abyss/15 text-abyss/70 hover:border-abyss/40"
             >
-              Retour au site
+              <LocalizedText text="Retour au site" />
             </Link>
           </div>
         </div>

@@ -143,7 +143,7 @@ export const faq = [
   },
   {
     q: "Puis-je réellement réserver ?",
-    a: "Les demandes sont enregistrées dans un carnet de commandes consultable par l'équipe, puis confirmées manuellement. Les tarifs sont fictifs : il s'agit d'un site de démonstration.",
+    a: "Il s'agit d'une démonstration visuelle : aucune réservation n'est enregistrée ni transmise. Les tarifs sont fictifs.",
   },
 ];
 

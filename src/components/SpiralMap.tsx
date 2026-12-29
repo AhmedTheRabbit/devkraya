@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { buildSpiral } from "@/lib/spiral";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export type SpiralSuite = {
   slug: string;
@@ -22,6 +23,7 @@ const palette: Record<string, { fill: string; accent: string; label: string }> =
 
 export default function SpiralMap({ suites }: { suites: SpiralSuite[] }) {
   const { formatAmount } = useCurrency();
+  const { t } = useLanguage();
   const total = useMemo(
     () => suites.reduce((sum, s) => sum + s.chamberCount, 0) || 30,
     [suites],
@@ -57,7 +59,7 @@ export default function SpiralMap({ suites }: { suites: SpiralSuite[] }) {
           viewBox="0 0 400 400"
           className="w-full max-w-[520px] drop-shadow-[0_20px_60px_rgba(3,32,42,0.35)]"
           role="img"
-          aria-label="Spirale de l'hôtel : trente loges réparties en trois catégories"
+          aria-label={t("Spirale de l'hôtel : trente loges réparties en trois catégories")}
         >
           <defs>
             <radialGradient id="spiralCore" cx="50%" cy="50%" r="50%">
@@ -121,13 +123,13 @@ export default function SpiralMap({ suites }: { suites: SpiralSuite[] }) {
             fill="#0b2a3f"
             fontWeight="600"
           >
-            CŒUR
+            {t("CŒUR")}
           </text>
         </svg>
       </div>
 
       <div>
-        <p className="eyebrow text-mist/70">Survolez une loge</p>
+        <p className="eyebrow text-mist/70">{t("Survolez une loge")}</p>
         <div className="mt-4 min-h-[168px] rounded-2xl border border-foam/15 bg-foam/5 p-5 backdrop-blur-sm">
           {activeSuite && activePalette ? (
               <div key={active}>
@@ -139,16 +141,15 @@ export default function SpiralMap({ suites }: { suites: SpiralSuite[] }) {
                 <p className="font-display text-2xl text-foam">{activeSuite.name}</p>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-foam/70">
-                {activeSuite.areaM2} m² · jusqu&apos;à {activeSuite.inventory} loges dans la
-                spirale.
+                {activeSuite.areaM2} m² · {t("jusqu'à")} {activeSuite.inventory} {t("loges")} {t("dans la spirale")}.
               </p>
               <p className="mt-4 text-sm text-mist/80">
-                À partir de {formatAmount(activeSuite.basePrice)} la nuit
+                {t("À partir de")} {formatAmount(activeSuite.basePrice)} {t("la nuit")}
               </p>
             </div>
           ) : (
             <p className="font-display text-xl leading-snug text-foam/85">
-              Un hôtel qui pousse comme un coquillage.
+              {t("Un hôtel qui pousse comme un coquillage")}
             </p>
           )}
         </div>
@@ -161,7 +162,7 @@ export default function SpiralMap({ suites }: { suites: SpiralSuite[] }) {
                 {suite.name}
               </span>
               <span className="text-xs uppercase tracking-[0.2em] text-mist/55">
-                {suite.chamberCount} loges
+                {suite.chamberCount} {t("loges")}
               </span>
             </li>
           ))}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Suite } from "@/db/schema";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const accents: Record<string, string> = {
   horizon: "#1f7a8c",
@@ -14,6 +15,7 @@ const accents: Record<string, string> = {
 
 export default function SuitesShowcase({ suites }: { suites: Suite[] }) {
   const { formatAmount } = useCurrency();
+  const { t } = useLanguage();
   const [activeSlug, setActiveSlug] = useState(suites[0]?.slug ?? "");
   const active = suites.find((suite) => suite.slug === activeSlug) ?? suites[0];
   if (!active) return null;
@@ -60,10 +62,10 @@ export default function SuitesShowcase({ suites }: { suites: Suite[] }) {
               className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.22em]"
               style={{ backgroundColor: accent }}
             >
-              Loges {active.chamberStart}–{active.chamberStart + active.chamberCount - 1}
+              {t("Loges")} {active.chamberStart}–{active.chamberStart + active.chamberCount - 1}
             </span>
             <span className="text-xs tracking-wide text-sand/80">
-              {active.inventory} suites dans la spirale
+              {active.inventory} {t("suites dans la spirale")}
             </span>
           </div>
         </div>
@@ -71,22 +73,22 @@ export default function SuitesShowcase({ suites }: { suites: Suite[] }) {
         <div className="flex flex-col justify-between gap-8 p-8 lg:p-10">
           <div>
             <p className="eyebrow" style={{ color: accent }}>
-              {active.tagline}
+              {t(active.tagline)}
             </p>
             <h3 className="mt-3 font-display text-4xl text-abyss">{active.name}</h3>
-            <p className="mt-5 text-sm leading-relaxed text-abyss/70">{active.description}</p>
+            <p className="mt-5 text-sm leading-relaxed text-abyss/70">{t(active.description)}</p>
 
             <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               <div className="rounded-xl bg-linen/70 p-4">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Surface</dt>
+                <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">{t("Surface")}</dt>
                 <dd className="mt-1 font-display text-2xl text-abyss">{active.areaM2} m²</dd>
               </div>
               <div className="rounded-xl bg-linen/70 p-4">
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                  Voyageurs
+                  {t("Voyageurs")}
                 </dt>
                 <dd className="mt-1 font-display text-2xl text-abyss">
-                  {active.capacity} max
+                  {active.capacity} {t("max")}
                 </dd>
               </div>
             </dl>
@@ -98,7 +100,7 @@ export default function SuitesShowcase({ suites }: { suites: Suite[] }) {
                     className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ backgroundColor: accent }}
                   />
-                  {feature}
+                  {t(feature)}
                 </li>
               ))}
             </ul>
@@ -108,18 +110,18 @@ export default function SuitesShowcase({ suites }: { suites: Suite[] }) {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                  À partir de
+                  {t("À partir de")}
                 </p>
                 <p className="font-display text-3xl text-abyss">
                   {formatAmount(active.basePrice)}
-                  <span className="ml-1 text-sm font-normal text-abyss/50">/ nuit</span>
+                  <span className="ml-1 text-sm font-normal text-abyss/50">/ {t("nuit")}</span>
                 </p>
               </div>
               <Link
                 href={`/reserver?suite=${active.slug}`}
                 className="btn btn-primary !px-6"
               >
-                Composer
+                {t("Composer")}
               </Link>
             </div>
           </div>

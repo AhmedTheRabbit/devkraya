@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import LogoMark from "@/components/LogoMark";
 
 const links = [
@@ -22,6 +23,7 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
     rateError,
     setCurrency,
   } = useCurrency();
+  const { language, t } = useLanguage();
   const groupClass = dark
     ? "border-foam/20 bg-abyss/40"
     : "border-abyss/15 bg-sand/70";
@@ -31,16 +33,16 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
     : "text-abyss/60 hover:text-abyss";
   const rateDescription =
     exchangeRate && rateUpdatedAt
-      ? `1 EUR = ${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 4 }).format(exchangeRate)} TND · taux indicatif mis à jour le ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short" }).format(new Date(rateUpdatedAt))}`
+      ? `1 EUR = ${new Intl.NumberFormat(language === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: 4 }).format(exchangeRate)} TND · ${t("taux indicatif mis à jour le")} ${new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", { dateStyle: "short", timeStyle: "short" }).format(new Date(rateUpdatedAt))}`
       : rateError
-        ? "Taux indisponibles : seul l'euro est disponible."
-        : "Chargement des taux de change.";
+        ? t("Taux indisponibles : seul l'euro est disponible.")
+        : t("Chargement des taux de change.");
 
   return (
     <div>
       <div
         role="group"
-        aria-label="Devise d’affichage"
+        aria-label={t("Devise d’affichage")}
         className={`flex items-center rounded-full border p-1 ${groupClass}`}
       >
         {(["EUR", "TND", "USD"] as const).map((option) => (
@@ -54,10 +56,10 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
             }
             title={
               option === "EUR"
-                ? "Afficher les prix en euros"
+                ? t("Afficher les prix en euros")
                 : option === "TND"
                   ? rateDescription
-                  : "Afficher les prix en dollars américains"
+                  : t("Afficher les prix en dollars américains")
             }
             onClick={() => setCurrency(option)}
             className={`rounded-full px-2.5 py-1.5 text-[10px] font-medium tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
@@ -72,10 +74,45 @@ function CurrencySwitcher({ dark = false }: { dark?: boolean }) {
   );
 }
 
+function LanguageSwitcher({ dark = false }: { dark?: boolean }) {
+  const { language, setLanguage, t } = useLanguage();
+  const activeClass = dark ? "bg-foam text-abyss" : "bg-abyss text-sand";
+  const inactiveClass = dark
+    ? "text-foam/70 hover:text-foam"
+    : "text-abyss/60 hover:text-abyss";
+
+  return (
+    <div
+      role="group"
+      aria-label={t("Langue du site")}
+      className={`flex items-center rounded-full border p-1 ${
+        dark ? "border-foam/20 bg-abyss/40" : "border-abyss/15 bg-sand/70"
+      }`}
+    >
+      {(["fr", "en"] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={language === option}
+          aria-label={option === "fr" ? t("Français") : t("Anglais")}
+          title={option === "fr" ? t("Français") : t("Anglais")}
+          onClick={() => setLanguage(option)}
+          className={`rounded-full px-2.5 py-1.5 text-[10px] font-medium tracking-wide transition-colors ${
+            language === option ? activeClass : inactiveClass
+          }`}
+        >
+          {option.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "solid" }) {
   const [scrollPosition, setScrollPosition] = useState(0);
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { t } = useLanguage();
   const scrolled = variant === "solid" ? true : scrollPosition > 24;
 
   useEffect(() => {
@@ -159,7 +196,7 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
                 scrolled ? "text-lagoon" : "text-mist"
               }`}
             >
-              Djerba · Méditerranée
+              {t("Djerba · Méditerranée")}
             </span>
           </span>
         </Link>
@@ -179,7 +216,7 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
                 scrolled ? "text-abyss/65 hover:text-abyss" : "text-foam/75 hover:text-foam"
               }`}
             >
-              {link.label}
+              {t(link.label)}
               <span
                 className={`absolute inset-x-2 bottom-1 h-px origin-center scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
                   activeSection && link.href.endsWith(`#${activeSection}`)
@@ -192,7 +229,8 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <div className="hidden sm:block">
+          <div className="hidden items-center gap-1.5 sm:flex">
+            <LanguageSwitcher dark={!scrolled} />
             <CurrencySwitcher dark={!scrolled} />
           </div>
           <Link
@@ -203,7 +241,7 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
                 : "border-foam/25 text-foam/80 hover:border-foam/60 hover:text-foam"
             }`}
           >
-            Gestion
+            {t("Gestion")}
           </Link>
           <Link
             href="/reserver"
@@ -211,12 +249,12 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
               scrolled ? "btn-primary" : "btn-gold"
             }`}
           >
-            Composer
+            {t("Composer")}
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={open ? t("Fermer le menu") : t("Ouvrir le menu")}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-full border transition-all duration-300 xl:hidden ${
@@ -259,15 +297,16 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
                   : "text-foam/80"
               }`}
             >
-              {link.label}
+              {t(link.label)}
               <span aria-hidden="true" className="text-sm text-foam/35">↗</span>
             </Link>
           ))}
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link href="/reserver" className="btn btn-gold w-full sm:flex-1" onClick={() => setOpen(false)}>
-              Composer mon escale
+              {t("Composer mon escale")}
             </Link>
-            <div className="flex justify-center sm:hidden">
+            <div className="flex items-center justify-center gap-2 sm:hidden">
+              <LanguageSwitcher dark />
               <CurrencySwitcher dark />
             </div>
             <Link
@@ -275,7 +314,7 @@ export default function SiteHeader({ variant = "overlay" }: { variant?: "overlay
               className="btn btn-ghost w-full sm:flex-1"
               onClick={() => setOpen(false)}
             >
-              Espace gestion
+              {t("Espace gestion")}
             </Link>
           </div>
         </nav>

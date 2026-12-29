@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Fraunces, Jost } from "next/font/google";
 import { CurrencyProvider } from "@/components/CurrencyProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 const display = Fraunces({
@@ -50,23 +51,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={`${display.variable} ${body.variable}`}>
       <body className="bg-abyss text-abyss antialiased">
-        <CurrencyProvider>
-          <div aria-hidden="true" className="site-backdrop">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster="/images/hero-aerial.svg"
-              className="site-backdrop-video"
-            >
-              <source src="/videos/ocean-waves.mp4" type="video/mp4" />
-            </video>
-            <div className="site-backdrop-tint" />
-          </div>
-          <div className="relative z-10">{children}</div>
-        </CurrencyProvider>
+        <LanguageProvider>
+          <CurrencyProvider>
+            <div aria-hidden="true" className="site-backdrop">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/images/hero-aerial.svg"
+                className="site-backdrop-video"
+              >
+                <source src="/videos/ocean-waves.mp4" type="video/mp4" />
+              </video>
+              <div className="site-backdrop-tint" />
+            </div>
+            <div className="relative z-10">{children}</div>
+          </CurrencyProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Extra, Suite } from "@/db/schema";
+import LocalizedDate from "@/components/LocalizedDate";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import {
   addDaysIso,
   billingLabel,
@@ -56,6 +58,7 @@ export default function BookingComposer({
   initialExtraSlug?: string;
 }) {
   const { currency, exchangeRate, rateUpdatedAt, formatAmount } = useCurrency();
+  const { language, t } = useLanguage();
   const today = todayIso();
   const [step, setStep] = useState(initialSuiteSlug ? 1 : 0);
   const [checkIn, setCheckIn] = useState(addDaysIso(today, 14));
@@ -186,26 +189,27 @@ export default function BookingComposer({
       <div className="mx-auto max-w-3xl px-6 py-24 lg:py-32">
         <div className="overflow-hidden rounded-3xl border border-shell bg-white/80">
           <div className="relative bg-abyss p-10 text-foam">
-            <p className="eyebrow text-mist/60">Simulation réussie</p>
-            <p className="mt-4 font-display text-4xl">Merci, {confirmation.guestName?.split(" ")[0] ?? "voyageur"}.</p>
+            <p className="eyebrow text-mist/60">{t("Simulation réussie")}</p>
+            <p className="mt-4 font-display text-4xl">{t("Merci,")} {confirmation.guestName?.split(" ")[0] ?? t("voyageur")}.</p>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-foam/70">
-              Ceci est une démonstration : aucune réservation n&apos;a été enregistrée ni transmise.
+              {t("Ceci est une démonstration : aucune réservation n'a été enregistrée ni transmise.")}
             </p>
           </div>
           <div className="grid gap-6 p-8 sm:grid-cols-2">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Suite</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">{t("Suite")}</p>
               <p className="mt-1 font-display text-3xl text-abyss">{confirmation.suiteName}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Escale</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">{t("Escale")}</p>
               <p className="mt-1 text-sm text-abyss/75">
-                {confirmation.checkIn} → {confirmation.checkOut} · {confirmation.nights} nuits ·{" "}
-                {confirmation.travelers} voyageurs
+                <LocalizedDate value={confirmation.checkIn} /> →{" "}
+                <LocalizedDate value={confirmation.checkOut} /> · {confirmation.nights} {t("nuits")} ·{" "}
+                {confirmation.travelers} {t("voyageurs")}
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">Total estimé</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">{t("Total estimé")}</p>
               <p className="mt-1 font-display text-3xl text-abyss">
                 {formatAmount(confirmation.totalAmount)}
               </p>
@@ -213,10 +217,10 @@ export default function BookingComposer({
           </div>
           <div className="flex flex-wrap gap-3 border-t border-shell/70 p-8">
             <Link href="/reserver" className="btn btn-primary">
-              Faire une autre simulation
+              {t("Faire une autre simulation")}
             </Link>
             <Link href="/" className="btn border border-abyss/15 text-abyss/70 hover:border-abyss/40">
-              Retour au site
+              {t("Retour au site")}
             </Link>
           </div>
         </div>
@@ -229,9 +233,9 @@ export default function BookingComposer({
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* — Colonne principale — */}
         <div>
-          <p className="eyebrow text-lagoon">Composez votre escale</p>
+          <p className="eyebrow text-lagoon">{t("Composez votre escale")}</p>
           <h1 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight text-abyss">
-            Le prix se met à jour à chaque choix
+            {t("Le prix se met à jour à chaque choix")}
           </h1>
 
           {/* Fil d'étapes */}
@@ -250,7 +254,7 @@ export default function BookingComposer({
                   }`}
                 >
                   <span className="font-display text-sm">{index + 1}</span>
-                  {label}
+                  {t(label)}
                 </button>
               </li>
             ))}
@@ -260,11 +264,11 @@ export default function BookingComposer({
             {/* Étape 1 */}
             {step === 0 && (
               <section className="card p-6 lg:p-8">
-                <h2 className="font-display text-2xl text-abyss">Quand arrivez-vous ?</h2>
+                <h2 className="font-display text-2xl text-abyss">{t("Quand arrivez-vous ?")}</h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <label className="block">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Arrivée
+                      {t("Arrivée")}
                     </span>
                     <input
                       type="date"
@@ -280,7 +284,7 @@ export default function BookingComposer({
                   </label>
                   <label className="block">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Départ
+                      {t("Départ")}
                     </span>
                     <input
                       type="date"
@@ -294,7 +298,7 @@ export default function BookingComposer({
 
                 <div className="mt-6">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                    Nombre de nuits
+                    {t("Nombre de nuits")}
                   </span>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {[2, 3, 4, 7, 10].map((count) => (
@@ -308,7 +312,7 @@ export default function BookingComposer({
                             : "border-shell text-abyss/60 hover:border-abyss/30"
                         }`}
                       >
-                        {count} nuits
+                        {count} {t("nuits")}
                       </button>
                     ))}
                   </div>
@@ -316,14 +320,14 @@ export default function BookingComposer({
 
                 <div className="mt-6">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                    Voyageurs
+                    {t("Voyageurs")}
                   </span>
                   <div className="mt-3 flex items-center gap-4">
                     <button
                       type="button"
                       onClick={() => setTravelers((v) => Math.max(1, v - 1))}
                       className="flex h-10 w-10 items-center justify-center rounded-full border border-shell text-abyss/60 transition-colors hover:border-abyss/40"
-                      aria-label="Moins de voyageurs"
+                      aria-label={t("Moins de voyageurs")}
                     >
                       –
                     </button>
@@ -334,7 +338,7 @@ export default function BookingComposer({
                       type="button"
                       onClick={() => setTravelers((v) => Math.min(8, v + 1))}
                       className="flex h-10 w-10 items-center justify-center rounded-full border border-shell text-abyss/60 transition-colors hover:border-abyss/40"
-                      aria-label="Plus de voyageurs"
+                      aria-label={t("Plus de voyageurs")}
                     >
                       +
                     </button>
@@ -343,7 +347,7 @@ export default function BookingComposer({
 
                 {nights < 1 && (
                   <p className="mt-6 rounded-xl bg-clay/10 px-4 py-3 text-sm text-clay">
-                    Le départ doit suivre l&apos;arrivée d&apos;au moins une nuit.
+                    {t("Le départ doit suivre l'arrivée d'au moins une nuit.")}
                   </p>
                 )}
               </section>
@@ -353,19 +357,19 @@ export default function BookingComposer({
             {step === 1 && (
               <section className="space-y-4">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="font-display text-2xl text-abyss">Choisissez votre loge</h2>
+                  <h2 className="font-display text-2xl text-abyss">{t("Choisissez votre loge")}</h2>
                   <span className="text-xs uppercase tracking-[0.18em] text-abyss/45">
                     {availabilityLoading
-                      ? "Calcul…"
+                      ? t("Calcul…")
                       : availabilityError
-                        ? "Indisponible"
-                        : `${nights} nuits · ${travelers} voyageurs`}
+                        ? t("Indisponible")
+                        : `${nights} ${t("nuits")} · ${travelers} ${t("voyageurs")}`}
                   </span>
                 </div>
 
                 {availabilityError && (
                   <p className="rounded-xl bg-clay/10 px-4 py-3 text-sm text-clay">
-                    {availabilityError}
+                    {t(availabilityError)}
                   </p>
                 )}
 
@@ -400,11 +404,11 @@ export default function BookingComposer({
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                             <p className="font-display text-2xl text-abyss">{option.name}</p>
                             <p className="text-[11px] uppercase tracking-[0.18em] text-abyss/45">
-                              {option.areaM2} m² · {option.capacity} voyageurs
+                              {option.areaM2} m² · {option.capacity} {t("voyageurs")}
                             </p>
                           </div>
                           <p className="mt-1.5 line-clamp-2 text-sm text-abyss/65">
-                            {option.tagline}
+                            {t(option.tagline)}
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -418,19 +422,19 @@ export default function BookingComposer({
                             }`}
                           >
                             {free < 1
-                              ? "Complet sur ces dates"
-                              : `${free} loge${free > 1 ? "s" : ""} libre${free > 1 ? "s" : ""}`}
+                              ? t("Complet sur ces dates")
+                              : `${free} ${t(free > 1 ? "loges libres" : "loge libre")}`}
                           </span>
                           <span className="font-display text-xl text-abyss">
                             {formatAmount(option.basePrice * Math.max(1, nights))}
                             <span className="ml-1 text-xs font-normal text-abyss/45">
-                              / {Math.max(1, nights)} nuits
+                              / {Math.max(1, nights)} {t("nuits")}
                             </span>
                           </span>
                         </div>
                         {tooSmall && (
                           <p className="text-xs text-clay">
-                            Trop petit pour {travelers} voyageurs.
+                            {t("Trop petit pour")} {travelers} {t("voyageurs")}.
                           </p>
                         )}
                       </div>
@@ -443,7 +447,7 @@ export default function BookingComposer({
             {/* Étape 3 */}
             {step === 2 && (
               <section className="space-y-4">
-                <h2 className="font-display text-2xl text-abyss">Ajoutez des options</h2>
+                <h2 className="font-display text-2xl text-abyss">{t("Ajoutez des options")}</h2>
                 {extras.map((extra) => {
                   const isChecked = selectedExtras.includes(extra.slug);
                   const amount =
@@ -467,16 +471,16 @@ export default function BookingComposer({
                       />
                       <span className="flex-1">
                         <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                          <span className="font-display text-xl text-abyss">{extra.name}</span>
+                          <span className="font-display text-xl text-abyss">{t(extra.name)}</span>
                           <span className="font-display text-lg text-abyss">
                             {formatAmount(amount)}
                           </span>
                         </span>
                         <span className="mt-1.5 block text-sm text-abyss/65">
-                          {extra.description}
+                          {t(extra.description)}
                         </span>
                         <span className="mt-2 block text-[11px] uppercase tracking-[0.16em] text-abyss/40">
-                          {formatAmount(extra.price)} · {billingLabel(extra.billing)}
+                          {formatAmount(extra.price)} · {t(billingLabel(extra.billing))}
                         </span>
                       </span>
                     </label>
@@ -488,11 +492,11 @@ export default function BookingComposer({
             {/* Étape 4 */}
             {step === 3 && (
               <section className="card p-6 lg:p-8">
-                <h2 className="font-display text-2xl text-abyss">Vos coordonnées</h2>
+                <h2 className="font-display text-2xl text-abyss">{t("Vos coordonnées")}</h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <label className="block sm:col-span-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Nom complet
+                      {t("Nom complet")}
                     </span>
                     <input
                       value={guestName}
@@ -504,12 +508,12 @@ export default function BookingComposer({
                   </label>
                   <label className="block">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      E-mail
+                      {t("E-mail")}
                     </span>
                     <input
                       value={guestEmail}
                       onChange={(e) => setGuestEmail(e.target.value)}
-                      placeholder="vous@exemple.com"
+                      placeholder={t("vous@exemple.com")}
                       type="email"
                       className="field mt-2"
                       autoComplete="email"
@@ -517,14 +521,14 @@ export default function BookingComposer({
                   </label>
                   <label className="block">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Téléphone
+                      {t("Téléphone")}
                     </span>
                     <div className="mt-2 flex gap-2">
                       <select
                         value={guestPhoneDialCode}
                         onChange={(e) => setGuestPhoneDialCode(e.target.value)}
                         className="field w-28 shrink-0"
-                        aria-label="Indicatif international"
+                        aria-label={t("Indicatif international")}
                       >
                         {phoneCountryOptions.map((option) => (
                           <option key={option.code || "international"} value={option.code}>
@@ -545,32 +549,31 @@ export default function BookingComposer({
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Pays
+                      {t("Pays")}
                     </span>
                     <input
                       value={guestCountry}
                       onChange={(e) => setGuestCountry(e.target.value)}
-                      placeholder="Tunisie"
+                      placeholder={t("Tunisie")}
                       className="field mt-2"
                       autoComplete="country-name"
                     />
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-abyss/45">
-                      Une précision ?
+                      {t("Une précision ?")}
                     </span>
                     <textarea
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       rows={3}
-                      placeholder="Arrivée tardive, table en mer le second soir…"
+                      placeholder={t("Arrivée tardive, table en mer le second soir…")}
                       className="field mt-2 resize-none"
                     />
                   </label>
                 </div>
                 <p className="mt-5 text-xs leading-relaxed text-abyss/50">
-                  Site de démonstration : les données restent dans la base de ce site et ne sont
-                  transmises à aucun tiers. Aucun paiement n&apos;est demandé.
+                  {t("Site de démonstration : aucune réservation n'est enregistrée ni transmise. Aucun paiement n'est demandé.")}
                 </p>
               </section>
             )}
@@ -584,7 +587,7 @@ export default function BookingComposer({
               disabled={step === 0}
               className="btn border border-abyss/15 text-abyss/60 enabled:hover:border-abyss/40 disabled:opacity-35"
             >
-              Retour
+              {t("Retour")}
             </button>
             {step < 3 ? (
               <button
@@ -593,7 +596,7 @@ export default function BookingComposer({
                 disabled={!canContinue}
                 className="btn btn-primary enabled:hover:enabled:shadow-lg disabled:opacity-40"
               >
-                Continuer
+                {t("Continuer")}
               </button>
             ) : (
               <button
@@ -602,7 +605,7 @@ export default function BookingComposer({
                 disabled={!canContinue}
                 className="btn btn-gold disabled:opacity-40"
               >
-                Voir la confirmation
+                {t("Voir la confirmation")}
               </button>
             )}
           </div>
@@ -623,24 +626,23 @@ export default function BookingComposer({
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/40 to-transparent" />
               <p className="absolute bottom-4 left-6 font-display text-2xl">
-                {suite?.name ?? "Votre loge"}
+                {suite?.name ?? t("Votre loge")}
               </p>
             </div>
 
             <div className="space-y-4 p-6">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-foam/60">Arrivée</span>
-                <span>{checkIn || "—"}</span>
+                <span className="text-foam/60">{t("Arrivée")}</span>
+                <span>{checkIn ? <LocalizedDate value={checkIn} /> : "—"}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-foam/60">Départ</span>
-                <span>{checkOut || "—"}</span>
+                <span className="text-foam/60">{t("Départ")}</span>
+                <span>{checkOut ? <LocalizedDate value={checkOut} /> : "—"}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-foam/60">Escale</span>
+                <span className="text-foam/60">{t("Escale")}</span>
                 <span>
-                  {Math.max(0, nights)} nuit{Math.max(0, nights) > 1 ? "s" : ""} · {travelers}{" "}
-                  voyageur{travelers > 1 ? "s" : ""}
+                  {Math.max(0, nights)} {t("nuits")} · {travelers} {t("voyageurs")}
                 </span>
               </div>
 
@@ -650,28 +652,28 @@ export default function BookingComposer({
                 <div className="space-y-3 text-sm">
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-foam/60">
-                      {suite?.name} × {Math.max(1, nights)} nuits
+                      {suite?.name} × {Math.max(1, nights)} {t("nuits")}
                     </span>
                     <span>{formatAmount(breakdown.roomTotal)}</span>
                   </div>
                   {breakdown.lines.map(({ extra, amount }) => (
                     <div key={extra.id} className="flex items-baseline justify-between gap-4">
-                      <span className="text-foam/60">{extra.name}</span>
+                      <span className="text-foam/60">{t(extra.name)}</span>
                       <span>{formatAmount(amount)}</span>
                     </div>
                   ))}
                   {breakdown.lines.length === 0 && (
-                    <p className="text-xs text-foam/45">Aucune option pour l&apos;instant.</p>
+                    <p className="text-xs text-foam/45">{t("Aucune option pour l'instant.")}</p>
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-foam/50">Choisissez vos dates pour voir le total.</p>
+                <p className="text-sm text-foam/50">{t("Choisissez vos dates pour voir le total.")}</p>
               )}
 
               <div className="rounded-2xl bg-foam/10 p-5">
                 <div className="flex items-end justify-between gap-4">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-mist/60">
-                    Total estimé
+                    {t("Total estimé")}
                   </span>
                   <span className="font-display text-4xl">
                     {formatAmount(breakdown?.total ?? 0)}
@@ -679,23 +681,23 @@ export default function BookingComposer({
                 </div>
                 {currency !== "EUR" && exchangeRate && (
                   <p className="mt-3 text-[11px] leading-relaxed text-foam/45">
-                    Montant indicatif converti depuis l&apos;euro au taux du{" "}
+                    {t("Montant indicatif converti depuis l'euro au taux du")}{" "}
                     {rateUpdatedAt
-                      ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(
+                      ? new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium" }).format(
                           new Date(rateUpdatedAt),
                         )
-                      : "jour"}
-                    . La demande est enregistrée en euros.
+                      : t("jour")}
+                    {t(". La demande est affichée en euros.")}
                   </p>
                 )}
                 <p className="mt-3 text-[11px] leading-relaxed text-foam/45">
-                  Tarifs fictifs, taxes incluses. La confirmation reste manuelle.
+                  {t("Tarifs fictifs, taxes incluses. La confirmation reste manuelle.")}
                 </p>
               </div>
 
               {suiteFree > 0 && suite && nights >= 1 && (
                 <p className="text-center text-[11px] uppercase tracking-[0.18em] text-surf">
-                  {suiteFree} loge{suiteFree > 1 ? "s" : ""} disponible{suiteFree > 1 ? "s" : ""}
+                  {suiteFree} {t(suiteFree > 1 ? "loges disponibles" : "loge disponible")}
                 </p>
               )}
             </div>

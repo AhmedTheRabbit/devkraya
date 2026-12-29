@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LogoMark from "@/components/LogoMark";
+import LocalizedText from "@/components/LocalizedText";
 
 export default function SiteFooter() {
   return (
@@ -16,37 +17,35 @@ export default function SiteFooter() {
               <span className="font-display text-2xl text-foam">Nautilus Carthage</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed">
-              Trente suites flottantes au large de Djerba, enroulées autour d&apos;un cœur commun
-              où l&apos;on dîne, où l&apos;on trinque et où l&apos;on se repose.
+              <LocalizedText text="Trente suites flottantes au large de Djerba, enroulées autour d'un cœur commun où l'on dîne, où l'on trinque et où l'on se repose." />
             </p>
             <p className="mt-6 text-xs leading-relaxed text-foam/45">
-              Interprétation graphique pour ce site. Ce n&apos;est ni le plan ni le rendu technique
-              du projet.
+              <LocalizedText text="Interprétation graphique pour ce site. Ce n'est ni le plan ni le rendu technique du projet." />
             </p>
           </div>
 
           <div>
-            <p className="eyebrow text-mist/60">L&apos;hôtel</p>
+            <p className="eyebrow text-mist/60"><LocalizedText text="L'hôtel" /></p>
             <ul className="mt-5 space-y-3 text-sm">
-              <li><Link className="transition-colors hover:text-foam" href="/#concept">Le concept</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/#suites">Les suites</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/#coeur">Restaurant, bar, spa</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/#engagements">Nos engagements</Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/#concept"><LocalizedText text="Le concept" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/#suites"><LocalizedText text="Suites" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/#coeur"><LocalizedText text="Restaurant, bar, spa" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/#engagements"><LocalizedText text="Nos engagements" /></Link></li>
             </ul>
           </div>
 
           <div>
-            <p className="eyebrow text-mist/60">Réservation</p>
+            <p className="eyebrow text-mist/60"><LocalizedText text="Réservation" /></p>
             <ul className="mt-5 space-y-3 text-sm">
-              <li><Link className="transition-colors hover:text-foam" href="/reserver">Composer une escale</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/reservation">Suivre ma demande</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/#faq">Questions fréquentes</Link></li>
-              <li><Link className="transition-colors hover:text-foam" href="/admin">Espace gestion</Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/reserver"><LocalizedText text="Composer mon escale" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/reservation"><LocalizedText text="Suivre ma demande" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/#faq"><LocalizedText text="Questions fréquentes" /></Link></li>
+              <li><Link className="transition-colors hover:text-foam" href="/admin"><LocalizedText text="Espace gestion" /></Link></li>
             </ul>
           </div>
 
           <div>
-            <p className="eyebrow text-mist/60">Contact</p>
+            <p className="eyebrow text-mist/60"><LocalizedText text="Contact" /></p>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <a
@@ -65,10 +64,9 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-4 text-xs text-foam/45 md:flex-row md:items-center md:justify-between">
           <p>
-            Site de démonstration · tarifs fictifs · conversion TND/USD indicative au taux de
-            change externe · aucune donnée de réservation n&apos;est transmise à un tiers.
+            <LocalizedText text="Site de démonstration · tarifs fictifs · conversion TND/USD indicative au taux de change externe · aucune donnée de réservation n'est transmise à un tiers." />
           </p>
-          <p>Certifications GSTC et ISO 14001 visées, non obtenues à ce jour.</p>
+          <p><LocalizedText text="Certifications GSTC et ISO 14001 visées, non obtenues à ce jour." /></p>
         </div>
       </div>
     </footer>
