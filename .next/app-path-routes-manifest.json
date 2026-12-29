@@ -1,0 +1,21 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/_global-error/page": "/_global-error",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/api/admin/catalog/route": "/api/admin/catalog",
+  "/api/admin/export/route": "/api/admin/export",
+  "/api/admin/overview/route": "/api/admin/overview",
+  "/api/admin/session/route": "/api/admin/session",
+  "/api/availability/route": "/api/availability",
+  "/api/exchange-rate/route": "/api/exchange-rate",
+  "/api/health/route": "/api/health",
+  "/api/reservations/[id]/route": "/api/reservations/[id]",
+  "/api/reservations/route": "/api/reservations",
+  "/api/suites/route": "/api/suites",
+  "/admin/page": "/admin",
+  "/reservation/page": "/reservation",
+  "/reserver/page": "/reserver",
+  "/reservation/[reference]/page": "/reservation/[reference]",
+  "/page": "/"
+}

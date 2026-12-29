@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/exchange-rate/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"C:\\Users\\b\\Desktop\\Lap\\src\\app\\api\\exchange-rate\\route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};
